@@ -1,0 +1,8 @@
+[
+  {"id": 1, "name": "Администратор", "telegram_id": null, "username": null, "aliases": [], "is_admin": true},
+  {"id": 2, "name": "Вася", "telegram_id": null, "username": null, "aliases": ["Василий"], "is_admin": false},
+  {"id": 3, "name": "Петя", "telegram_id": null, "username": null, "aliases": ["Пётр", "Петр"], "is_admin": false},
+  {"id": 4, "name": "Дима", "telegram_id": null, "username": null, "aliases": ["Дмитрий"], "is_admin": false},
+  {"id": 5, "name": "Саша", "telegram_id": null, "username": null, "aliases": ["Александр"], "is_admin": false},
+  {"id": 6, "name": "Андрей", "telegram_id": null, "username": null, "aliases": [], "is_admin": false}
+]

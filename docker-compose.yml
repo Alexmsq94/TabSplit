@@ -1,0 +1,13 @@
+services:
+  tabsplit:
+    build: .
+    env_file: .env
+    environment:
+      DB_PATH: /app/data/tabsplit.db
+    volumes:
+      - tabsplit-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  tabsplit-data:

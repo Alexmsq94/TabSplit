@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+**/__pycache__/
+data/
+members.json
+.git/
+.DS_Store

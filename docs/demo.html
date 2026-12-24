@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabSplit — техническая демонстрация</title>
+<style>
+:root{color-scheme:light;--ink:#12221e;--muted:#5b6c65;--green:#137c50;--paper:#f7f9f7;--line:#dce6df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:40px 28px 56px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-size:24px;font-weight:750;letter-spacing:-.8px}.brand span{color:var(--green)}.small{font-size:13px;color:var(--muted)}h1{font-size:clamp(34px,5vw,57px);letter-spacing:-2px;line-height:1.1;max-width:850px;margin:37px 0 15px}h2{font-size:26px;letter-spacing:-.6px;margin:0 0 18px}h3{font-size:17px;margin:0 0 8px}p{margin:0 0 14px}.lead{font-size:19px;max-width:760px;color:var(--muted)}section{margin-top:40px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.card,.panel{border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px}.metric{font-size:30px;font-weight:730;letter-spacing:-.8px;color:var(--green)}.label{color:var(--muted);font-size:14px}.demo{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}.demo-steps{display:flex;flex-direction:column;gap:8px}.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.step strong{display:block;font-size:14px}.step span{display:block;font-size:13px;color:var(--muted)}.step[aria-pressed=true]{background:#eaf7ee;border-color:#87c7a1;box-shadow:inset 3px 0 var(--green)}button:focus-visible{outline:3px solid #137c50;outline-offset:2px}.conversation{background:#eaf1ec;border-radius:12px;padding:14px;margin-bottom:16px;min-height:130px}.bubble{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}.bubble.me{background:#d7eddd;margin-left:24px}.bubble:last-child{margin-bottom:0}.totals{display:flex;gap:12px;margin:16px 0}.totals div{flex:1;background:#f3f7f3;border-radius:10px;padding:12px}.totals strong{display:block;font-size:24px;letter-spacing:-.6px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td:last-child,th:last-child{text-align:right}.paid{color:var(--green)}.warning{color:#9b5816}.arch{display:grid;grid-template-columns:1fr 30px 1.1fr 30px 1.1fr 30px 1fr;align-items:stretch;gap:5px}.node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 12px;min-height:115px}.node strong{display:block;font-size:15px}.node span{display:block;font-size:13px;color:var(--muted);margin-top:7px}.arrow{align-self:center;text-align:center;color:var(--green);font-size:23px}.branch{margin-top:10px;background:#eef5ef;border:1px solid var(--line);padding:12px 16px;border-radius:10px;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card p{font-size:14px;color:var(--muted);margin:0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}pre{background:#142821;color:#e1f4e7;border-radius:12px;padding:16px;overflow:auto;font-size:13px;line-height:1.5}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.note{font-size:14px;color:var(--muted)}.ready{border-left:4px solid var(--green);padding-left:16px}
+@media(max-width:760px){main{padding:25px 15px}.cards,.demo,.grid{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:1}.node{min-height:0}h1{letter-spacing:-1px}.metric{font-size:26px}.totals strong{font-size:20px}}
+@media print{body{background:#fff}main{max-width:none;padding:10px}section{break-inside:avoid;margin-top:24px}.card,.panel,.node{break-inside:avoid}h1{font-size:36px}.step{padding:6px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Tab<span>Split</span></div><div class="small">Техническая демонстрация · Python / SQLite</div></header>
+<h1>Автоматизация расчётов за семейную подписку</h1>
+<p class="lead">Telegram-бот ведёт начисления и оплаты шести участников, учитывает предоплату и напоминает о задолженности. Администратор подтверждает фактические банковские операции голосом, текстом или командами.</p>
+<div class="cards">
+<div class="card"><div class="metric">19 / 19</div><div class="label">Автоматических тестов пройдено</div></div>
+<div class="card"><div class="metric">48 часов</div><div class="label">Интервал напоминаний по умолчанию</div></div>
+<div class="card"><div class="metric">6 участников</div><div class="label">Раздельный учёт долей и авансов</div></div>
+</div>
+<section>
+<h2>Демонстрация расчёта</h2>
+<p class="note">Интерактивный просмотр результатов реального прогона финансовых модулей TabSplit с временной SQLite-базой. Telegram-диалог на экране иллюстративный, операции выполнены локально.</p>
+<div class="demo">
+<div class="demo-steps" role="group" aria-label="Шаги демонстрации">
+<button class="step" aria-pressed="true" data-step="0"><strong>Начисление за декабрь</strong><span>36 BYN · аванс Вася 6 месяцев</span></button>
+<button class="step" aria-pressed="false" data-step="1"><strong>Два участника оплатили</strong><span>Петя и Дима</span></button>
+<button class="step" aria-pressed="false" data-step="2"><strong>Частичный перевод</strong><span>Саша перевёл 3 BYN</span></button>
+<button class="step" aria-pressed="false" data-step="3"><strong>Следующий месяц</strong><span>Тариф вырос до 42 BYN</span></button>
+<button class="step" aria-pressed="false" data-step="4"><strong>Повтор подтверждения</strong><span>Проверка защиты от дублирования</span></button>
+</div>
+<div class="panel" aria-live="polite">
+<div class="conversation"><div class="bubble me" id="message">Spotify списал 36 рублей.</div><div class="bubble" id="response">Доля — 6 BYN. Аванс Васи покрывает декабрь, остаётся 5 месяцев. Счёт подтверждён.</div></div>
+<div class="totals"><div><span class="label">К сбору, BYN</span><strong id="total">24,00</strong></div><div><span class="label">Аванс Васи</span><strong id="advance">5 мес.</strong></div></div>
+<table><thead><tr><th>Участник</th><th>Задолженность, BYN</th></tr></thead><tbody id="balances"></tbody></table>
+</div>
+</div>
+</section>
+<section>
+<h2>Архитектура</h2>
+<div class="arch" aria-label="Схема прохождения данных">
+<div class="node"><strong>Telegram</strong><span>ЛС администратора<br>Группа участников<br>Текст / голос</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="node"><strong>aiogram + OpenAI</strong><span>Авторизация, транскрипция, структурированный разбор команды</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="node"><strong>Python · billing</strong><span>Валидация, расчёт долей, план изменений и подтверждение</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="node"><strong>SQLite</strong><span>Журнал операций, долги, авансы, черновики и очередь сообщений</span></div>
+</div>
+<div class="branch"><strong>APScheduler</strong> · каждые 30 секунд проверяет сохранённое расписание и очередь уведомлений. Telegram получает сводки и актуальные напоминания.</div>
+</section>
+<section>
+<h2>Почему расчётам можно доверять</h2>
+<div class="grid">
+<div class="card"><h3>Точная арифметика</h3><p>Деньги в целых копейках. Остаточные копейки распределяются между долями. Даже 35,99 / 6 даёт точную общую сумму.</p></div>
+<div class="card"><h3>Идемпотентность</h3><p>Уникальный период счёта и источник операции. Повторное подтверждение использует сохранённый результат.</p></div>
+<div class="card"><h3>Атомарность и аудит</h3><p>Подтверждённая операция и пересчитанные остатки фиксируются в одной SQLite-транзакции. Исправления сохраняются в журнале.</p></div>
+<div class="card"><h3>Контроль и доставка</h3><p>Изменения доступны по Telegram ID администратора в ЛС. Модель извлекает смысл, Python проверяет и рассчитывает. Ошибки доставки повторно обрабатываются из очереди.</p></div>
+</div>
+</section>
+<section>
+<h2>Проверка и развёртывание</h2>
+<p>19 тестов проходят в локальном Python и Docker, включая сценарий обработки Telegram-обновления с подменой сетевого API. Проверены долги прошлых месяцев, авансы, частичные оплаты, округление, отмена, перезапуск и повторные подтверждения.</p>
+<pre><code>python -m unittest discover -s tests -v
+
+Ran 19 tests
+OK</code></pre>
+<p class="ready"><strong>Готовность</strong><br>Исходный код, конфигурация и контейнер собраны. Для запуска на реальных данных нужны Telegram-токен, идентификаторы администратора и группы, шесть участников и OpenAI API-ключ для свободного текста и голосовых. Реальные внешние интеграции ещё не проверены.</p>
+<p class="note">Локальный бот требует постоянно работающего процесса, подключения к интернету и постоянного тома SQLite. При перезапуске восстанавливает состояние и проверяет пропущенные задачи.</p>
+</section>
+<footer>TabSplit · Технический обзор реализации · Демонстрационные данные, декабрь 2026 — январь 2027</footer>
+</main>
+<script>
+const names=["Админ","Вася","Петя","Дима","Саша","Андрей"];
+const steps=[
+{message:"Spotify списал 36 рублей.",response:"Доля — 6 BYN. Аванс Васи покрывает декабрь, остаётся 5 месяцев. Счёт подтверждён.",debts:[0,0,6,6,6,6],total:24,advance:5},
+{message:"Петя и Дима оплатили.",response:"Закрыты два декабрьских начисления по 6 BYN. Остальные долги сохранены.",debts:[0,0,0,0,6,6],total:12,advance:5},
+{message:"Саша перевёл 3 рубля.",response:"Из долга Саши в 6 BYN погашено 3 BYN. Остаток — 3 BYN.",debts:[0,0,0,0,3,6],total:9,advance:5},
+{message:"За январь списали 42 рубля.",response:"Новая доля — 7 BYN. Декабрьские 9 BYN долга сохранены. Четыре новых начисления по 7 BYN. Васе осталось 4 месяца аванса.",debts:[0,0,7,7,10,13],total:37,advance:4},
+{message:"Повторное подтверждение первого счёта.",response:"Система возвращает уже сохранённую операцию. Сумма задолженности и аванс не изменились.",debts:[0,0,7,7,10,13],total:37,advance:4}
+];
+const format=n=>n.toFixed(2).replace(".",",");
+function render(index){
+ const step=steps[index];document.getElementById("message").textContent=step.message;document.getElementById("response").textContent=step.response;
+ document.getElementById("total").textContent=format(step.total);document.getElementById("advance").textContent=step.advance+" мес.";
+ const body=document.getElementById("balances");body.replaceChildren();
+ names.forEach((name,i)=>{const row=document.createElement("tr");const label=document.createElement("td");label.textContent=name;const value=document.createElement("td");value.textContent=step.debts[i]===0?"✓ 0,00":format(step.debts[i]);value.className=step.debts[i]===0?"paid":"warning";row.append(label,value);body.append(row);});
+ document.querySelectorAll(".step").forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+}
+document.querySelectorAll(".step").forEach(button=>button.addEventListener("click",()=>render(Number(button.dataset.step))));render(0);
+</script>
+</body>
+</html>
